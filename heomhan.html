@@ -76,7 +76,7 @@ h3.sub{font-size:14px; color:var(--muted); margin:16px 0 8px; font-weight:700}
 .parts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px}
 .pbtn{appearance:none; border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px;
   padding:10px 4px; font:inherit; font-weight:800; font-size:18px; cursor:pointer; line-height:1.2}
-.pbtn small{display:block; font-size:11px; font-weight:600; color:var(--muted)}
+.pbtn small{display:block; font-size:12px; line-height:1.35; font-weight:600; color:var(--muted)}
 .pbtn[aria-pressed="true"]{color:#fff; border-color:transparent}
 .pbtn[data-p="S"][aria-pressed="true"]{background:var(--S)}
 .pbtn[data-p="A"][aria-pressed="true"]{background:var(--A)}
@@ -179,10 +179,10 @@ footer{padding:28px 0 8px; text-align:center; font-size:13px; color:var(--muted)
     <h2><span class="n">2</span>내 파트 연습</h2>
     <div class="card" id="choirBox" style="margin-bottom:12px"></div>
     <div class="parts" role="group" aria-label="파트 선택">
-      <button class="pbtn" data-p="S" aria-pressed="false">S<small>소프라노 · T1</small></button>
-      <button class="pbtn" data-p="A" aria-pressed="false">A<small>알토 · B1</small></button>
-      <button class="pbtn" data-p="T" aria-pressed="false">T<small>테너 · T2</small></button>
-      <button class="pbtn" data-p="B" aria-pressed="false">B<small>베이스 · B2</small></button>
+      <button class="pbtn" data-p="S" aria-pressed="false">S<small>소프라노<br>T1</small></button>
+      <button class="pbtn" data-p="A" aria-pressed="false">A<small>알토<br>B1</small></button>
+      <button class="pbtn" data-p="T" aria-pressed="false">T<small>테너<br>T2</small></button>
+      <button class="pbtn" data-p="B" aria-pressed="false">B<small>베이스<br>B2</small></button>
     </div>
     <div class="card">
       <div class="who" id="partWho"></div>
