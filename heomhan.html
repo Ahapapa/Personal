@@ -96,6 +96,11 @@ h3.sub{font-size:14px; color:var(--muted); margin:16px 0 8px; font-weight:700}
 .video .play i::after{content:""; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px}
 .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
 .vtitle{font-weight:700; margin:10px 0 2px}
+.vtabs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0}
+.vtab{appearance:none; font:inherit; font-size:15px; font-weight:700; padding:10px 4px; border-radius:12px; cursor:pointer;
+  border:1px solid var(--line); background:var(--soft); color:var(--ink)}
+.vtab[aria-pressed="true"]{background:var(--brand); color:var(--brand-ink); border-color:transparent}
+.vhint{font-size:13px; color:var(--muted); margin-top:6px}
 .btn{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; font-weight:700;
   border-radius:12px; padding:12px; background:var(--soft); color:var(--brand); margin-top:10px; font-size:15px}
 .btn.primary{background:var(--brand); color:var(--brand-ink)}
@@ -277,22 +282,16 @@ const CONFIG = {
   // 4부 합창 기준 영상 (유튜브 영상 ID)
   choir: null,
 
-  // 파트: yt = 유튜브 영상 ID
-  parts: {
+  // 파트 연습 영상 (중앙아트 공식 파트연습실과 같은 유튜브 영상 ID)
+  //   vocal = 해당 파트 보컬, midi = 해당 파트 MIDI(음만), piano = 반주(모든 파트 공통)
+  piano: "pM-e3ruCW0w",
   // 파트 배정(12/13): S-T1, A-B1, T-T2, B-B2
-    S: { name:"소프라노", members:["이승봉","김태오"], tbd:[], yt:null,
-         notice:"최고음 2옥타브 솔. 부담되면 음을 수정해서(낮춰서) 불러도 됩니다.",
-         links:[ {label:"중앙아트 공식 파트연습실 (소프라노 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
-                 {label:"유튜브에서 소프라노 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 소프라노")} ] },
-    A: { name:"알토", members:["이재형"], tbd:[], yt:null,
-         links:[ {label:"중앙아트 공식 파트연습실 (알토 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
-                 {label:"유튜브에서 알토 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 알토")} ] },
-    T: { name:"테너", members:["원장희"], tbd:[], yt:null,
-         links:[ {label:"중앙아트 공식 파트연습실 (테너 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
-                 {label:"유튜브에서 테너 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 테너")} ] },
-    B: { name:"베이스", members:["조준기","박종필"], tbd:[], yt:null,
-         links:[ {label:"중앙아트 공식 파트연습실 (베이스 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
-                 {label:"유튜브에서 베이스 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 베이스")} ] }
+  parts: {
+    S: { name:"소프라노", members:["이승봉","김태오"], tbd:[], vocal:"B_UHwUgzZM4", midi:"DLL8HBwq_VY",
+         notice:"최고음 2옥타브 솔. 부담되면 음을 수정해서(낮춰서) 불러도 됩니다." },
+    A: { name:"알토",     members:["이재형"],          tbd:[], vocal:"K_D1cVW49g4", midi:"Xd_ERRVtlIg" },
+    T: { name:"테너",     members:["원장희"],          tbd:[], vocal:"JWUIogVzn1E", midi:"deVoddaPEsY" },
+    B: { name:"베이스",   members:["조준기","박종필"], tbd:[], vocal:"1QEeAQ4QGfo", midi:"2P2SIiQCq48" }
   },
 
   // 참고 연주 (유튜브). 늘리려면 { yt:"영상ID", title:"...", note:"..." } 를 추가
@@ -331,17 +330,39 @@ function mountVideos(root){
   });
 }
 
+const MODES=[["vocal","보컬"],["midi","MIDI"],["piano","반주"]];
+let curPart="S", curMode="vocal";
+try{ curMode=localStorage.getItem("jubilate-mode")||"vocal"; }catch(e){}
+function playerHTML(id,title){
+  if(!CAN_EMBED) return `<div class="pending">PC에서 파일로 열면 영상이 재생되지 않습니다 — 사이트 주소로 열어 주세요</div>`;
+  return `<div class="video" style="cursor:auto"><iframe src="https://www.youtube.com/embed/${esc(id)}?playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}"
+    referrerpolicy="strict-origin-when-cross-origin" loading="lazy"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(title)}"></iframe></div>`;
+}
 function showPart(p){
+  curPart=p;
   const d=CONFIG.parts[p];
   document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.p===p?"true":"false"));
   $("partWho").innerHTML = d.members.map(m=>`<span>${esc(m)}</span>`).join("") +
                            d.tbd.map(m=>`<span class="tbd">${esc(m)}</span>`).join("");
   $("partNotice").innerHTML = d.notice ? `<div class="warn"><b>⚠️ 음역 안내</b>${esc(d.notice)}</div>` : "";
-  $("partLinks").innerHTML = (d.links||[]).map(l=>`<a class="btn${l.primary?" primary":""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
-  const v=$("partVideo");
-  if(d.yt){ v.innerHTML = ytBlock(d.yt, d.ytTitle||d.name); mountVideos(v); }
-  else v.innerHTML = (d.links&&d.links.length) ? "" : `<div class="pending">유튜브 파트 영상 없음</div>`;
+  showMode(curMode);
   try{ localStorage.setItem("jubilate-part", p); }catch(e){}
+}
+function showMode(m){
+  if(!MODES.some(x=>x[0]===m)) m="vocal";
+  curMode=m;
+  const d=CONFIG.parts[curPart];
+  const id = m==="piano" ? CONFIG.piano : d[m];
+  const label = MODES.find(x=>x[0]===m)[1];
+  $("partLinks").innerHTML="";
+  $("partVideo").innerHTML =
+    `<div class="vtabs" role="group" aria-label="영상 종류">`+
+    MODES.map(([k,t])=>`<button class="vtab" data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join("")+`</div>`+
+    (id ? playerHTML(id, `${d.name} ${label}`) : `<div class="pending">영상 준비 중</div>`)+
+    `<div class="vhint">${m==="piano" ? "반주만 나옵니다 — 내 파트를 직접 불러 보세요" : m==="midi" ? `${esc(d.name)} 음만 또렷하게 나옵니다` : `${esc(d.name)} 파트 노래가 크게 나옵니다`}</div>`;
+  $("partVideo").querySelectorAll(".vtab").forEach(b=>b.addEventListener("click",()=>showMode(b.dataset.m)));
+  try{ localStorage.setItem("jubilate-mode", m); }catch(e){}
 }
 
 function todayKST(){ return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10); }
