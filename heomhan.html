@@ -179,10 +179,10 @@ footer{padding:28px 0 8px; text-align:center; font-size:13px; color:var(--muted)
     <h2><span class="n">2</span>내 파트 연습</h2>
     <div class="card" id="choirBox" style="margin-bottom:12px"></div>
     <div class="parts" role="group" aria-label="파트 선택">
-      <button class="pbtn" data-p="S" aria-pressed="false">S<small>소프라노</small></button>
-      <button class="pbtn" data-p="A" aria-pressed="false">A<small>알토</small></button>
-      <button class="pbtn" data-p="T" aria-pressed="false">T<small>테너</small></button>
-      <button class="pbtn" data-p="B" aria-pressed="false">B<small>베이스</small></button>
+      <button class="pbtn" data-p="S" aria-pressed="false">S<small>소프라노 · T1</small></button>
+      <button class="pbtn" data-p="A" aria-pressed="false">A<small>알토 · B1</small></button>
+      <button class="pbtn" data-p="T" aria-pressed="false">T<small>테너 · T2</small></button>
+      <button class="pbtn" data-p="B" aria-pressed="false">B<small>베이스 · B2</small></button>
     </div>
     <div class="card">
       <div class="who" id="partWho"></div>
@@ -250,7 +250,7 @@ const CONFIG = {
     source: "중앙성가 43집 6번 · Mary McDonald 편곡"
   },
 
-  performance: { date: "2026-11-22", label: "11/22(주일) 1·2부" },
+  performance: { date: "2026-12-13", label: "12/13(주일) 1·2부" },
 
   gather: "8:30 예정(미정)",     // 확정되면 예: "8:30 비전홀"
 
@@ -268,24 +268,29 @@ const CONFIG = {
 
   // 연습 일정. 확정되면 아래 형식으로 한 줄씩 추가 (날짜는 YYYY-MM-DD)
   // { date:"2026-11-08", time:"10:20", what:"1차 연습", where:"다목적실" },
-  schedule: [],
+  schedule: [
+    { date:"2026-11-29", time:"(시간 미정)", what:"1차 연습 (미정)" }
+  ],
+  // 일정 아래 안내 문구 (없으면 null)
+  scheduleNote: "그다음 연습 일정은 미정 — 확정되면 업데이트됩니다",
 
   // 4부 합창 기준 영상 (유튜브 영상 ID)
   choir: null,
 
   // 파트: yt = 유튜브 영상 ID
   parts: {
+  // 파트 배정(12/13): S-T1, A-B1, T-T2, B-B2
     S: { name:"소프라노", members:["이승봉","김태오"], tbd:[], yt:null,
          notice:"최고음 2옥타브 솔. 부담되면 음을 수정해서(낮춰서) 불러도 됩니다.",
          links:[ {label:"중앙아트 공식 파트연습실 (소프라노 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
                  {label:"유튜브에서 소프라노 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 소프라노")} ] },
-    A: { name:"알토", members:["정진우","조준기"], tbd:[], yt:null,
+    A: { name:"알토", members:["이재형"], tbd:[], yt:null,
          links:[ {label:"중앙아트 공식 파트연습실 (알토 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
                  {label:"유튜브에서 알토 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 알토")} ] },
     T: { name:"테너", members:["원장희"], tbd:[], yt:null,
          links:[ {label:"중앙아트 공식 파트연습실 (테너 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
                  {label:"유튜브에서 테너 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 테너")} ] },
-    B: { name:"베이스", members:["박종필","이재형"], tbd:[], yt:null,
+    B: { name:"베이스", members:["조준기","박종필"], tbd:[], yt:null,
          links:[ {label:"중앙아트 공식 파트연습실 (베이스 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
                  {label:"유튜브에서 베이스 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 베이스")} ] }
   },
@@ -388,6 +393,7 @@ function render(){
         ${s.where?`<div class="where">${esc(s.where)}</div>`:""}</li>`;
     }).join("")+`</ol>`;
   }
+  if(c.scheduleNote) sb.insertAdjacentHTML("beforeend", `<div class="pending" style="margin-top:10px">${esc(c.scheduleNote)}</div>`);
 
   // 복장
   $("dressNow").innerHTML = c.dress?esc(c.dress):TBD;
