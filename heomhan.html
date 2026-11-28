@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#2f4b7c">
+<title>유빌라떼 · 험한 십자가 능력있네</title>
+<meta name="description" content="유빌라떼 남성중창단 특송 연습 안내 - 험한 십자가 능력있네 (중앙성가 43집, Mary McDonald 편곡)">
+<meta property="og:title" content="유빌라떼 특송 연습 안내">
+<meta property="og:description" content="험한 십자가 능력있네 · 파트 연습 · 참고 연주 · 일정">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2430; --muted:#6b7280; --line:#e6e2d8;
+  --brand:#2f4b7c; --brand-ink:#ffffff; --accent:#c8963e; --soft:#eef2f8;
+  --S:#c0566b; --A:#b07a2a; --T:#2f7a62; --B:#3d5a99;
+  --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161b; --card:#1d2027; --ink:#eceef2; --muted:#9aa1ad; --line:#2c3039;
+    --brand:#6f8fd0; --brand-ink:#0f1117; --accent:#e0b467; --soft:#232838;
+    --S:#e58aa0; --A:#e0b467; --T:#6cc3a4; --B:#8fa8e6; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161b; --card:#1d2027; --ink:#eceef2; --muted:#9aa1ad; --line:#2c3039;
+  --brand:#6f8fd0; --brand-ink:#0f1117; --accent:#e0b467; --soft:#232838;
+  --S:#e58aa0; --A:#e0b467; --T:#6cc3a4; --B:#8fa8e6; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.6; word-break:keep-all;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+a{color:var(--brand)}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px}
+
+.hero{background:var(--brand); color:var(--brand-ink); padding:28px 0 22px}
+.warn{border-left:3px solid #d0533f; background:color-mix(in srgb,#d0533f 10%,var(--card)); padding:10px 12px; border-radius:0 10px 10px 0; font-size:14px; margin:0 0 10px}
+.warn b{display:block; margin-bottom:2px}
+.hero .team{font-size:13px; letter-spacing:.08em; opacity:.85; font-weight:600}
+.hero h1{font-size:28px; line-height:1.25; margin:6px 0 4px; font-weight:800}
+.hero .src{font-size:14px; opacity:.9}
+.dday{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.16); border-radius:999px; padding:6px 12px; font-size:14px; font-weight:600}
+.chip.big{background:var(--accent); color:#1b1b1b}
+
+nav.tabs{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line);
+  padding:7px 13px; border-radius:999px; font-size:14px; font-weight:600}
+
+section{padding-top:22px; scroll-margin-top:60px}
+h2{font-size:19px; margin:0 0 10px; display:flex; align-items:center; gap:8px}
+h2 .n{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--soft); color:var(--brand); font-size:13px}
+h3.sub{font-size:14px; color:var(--muted); margin:16px 0 8px; font-weight:700}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+.card + .card{margin-top:10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+.facts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.fact{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.fact b{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:2px}
+.fact span{font-size:15px; font-weight:700}
+.fact.wide{grid-column:1/-1}
+.tbd-text{color:var(--muted); font-weight:700}
+
+.parts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px}
+.pbtn{appearance:none; border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px;
+  padding:10px 4px; font:inherit; font-weight:800; font-size:18px; cursor:pointer; line-height:1.2}
+.pbtn small{display:block; font-size:11px; font-weight:600; color:var(--muted)}
+.pbtn[aria-pressed="true"]{color:#fff; border-color:transparent}
+.pbtn[data-p="S"][aria-pressed="true"]{background:var(--S)}
+.pbtn[data-p="A"][aria-pressed="true"]{background:var(--A)}
+.pbtn[data-p="T"][aria-pressed="true"]{background:var(--T)}
+.pbtn[data-p="B"][aria-pressed="true"]{background:var(--B)}
+.pbtn[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+.who{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px}
+.who span{background:var(--soft); border-radius:999px; padding:4px 10px; font-size:14px; font-weight:600}
+.who span.tbd{border:1px dashed var(--muted); background:transparent; color:var(--muted)}
+
+.pending{border:1px dashed var(--muted); border-radius:12px; padding:14px; text-align:center; color:var(--muted); font-size:14px; font-weight:600}
+
+.video{position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; cursor:pointer}
+.video img{width:100%; height:100%; object-fit:cover; display:block; opacity:.85}
+.video .play{position:absolute; inset:0; display:grid; place-items:center}
+.video .play i{width:64px; height:44px; border-radius:12px; background:rgba(220,30,30,.92); display:grid; place-items:center}
+.video .play i::after{content:""; border-left:16px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px}
+.video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.vtitle{font-weight:700; margin:10px 0 2px}
+.btn{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; font-weight:700;
+  border-radius:12px; padding:12px; background:var(--soft); color:var(--brand); margin-top:10px; font-size:15px}
+.btn.primary{background:var(--brand); color:var(--brand-ink)}
+.note{border-left:3px solid var(--accent); padding:8px 12px; background:var(--soft); border-radius:0 10px 10px 0; font-size:14px; margin-top:10px}
+
+.tl{list-style:none; margin:0; padding:0; position:relative}
+.tl::before{content:""; position:absolute; left:15px; top:8px; bottom:8px; width:2px; background:var(--line)}
+.tl li{position:relative; padding:0 0 16px 44px}
+.tl li:last-child{padding-bottom:0}
+.tl .dot{position:absolute; left:6px; top:4px; width:20px; height:20px; border-radius:50%; background:var(--card); border:3px solid var(--brand)}
+.tl .date{font-weight:800}
+.tl .date em{font-style:normal; font-size:12px; font-weight:700; margin-left:6px; padding:2px 8px; border-radius:999px; background:var(--accent); color:#1b1b1b; display:none}
+.tl .what{font-size:15px}
+.tl .where{font-size:14px; color:var(--muted)}
+.tl li.past{opacity:.45}
+.tl li.past .dot{background:var(--muted); border-color:var(--muted)}
+.tl li.next .dot{background:var(--accent); border-color:var(--accent)}
+.tl li.next .date em{display:inline-block}
+
+.hist{list-style:none; margin:0; padding:0}
+.hist li{padding:10px 0; border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist b{display:block; font-size:13px; color:var(--muted)}
+
+.check{list-style:none; padding:0; margin:0}
+.check li{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"✓"; flex:0 0 22px; height:22px; border-radius:7px; background:var(--soft); color:var(--brand); display:grid; place-items:center; font-weight:800; font-size:13px}
+.check b{display:block}
+.check span{font-size:14px; color:var(--muted)}
+
+footer{padding:28px 0 8px; text-align:center; font-size:13px; color:var(--muted)}
+.bottombar{position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line);
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom)); z-index:20}
+.bottombar .wrap{display:flex; gap:8px; padding:0}
+.bottombar a{flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:14px; padding:11px 6px; border-radius:12px; background:var(--soft); color:var(--ink)}
+.bottombar a.primary{background:var(--brand); color:var(--brand-ink)}
+</style>
+</head>
+<body>
+<a href="./" style="display:block;padding:8px 16px;font:14px/1.4 -apple-system,BlinkMacSystemFont,&quot;Malgun Gothic&quot;,sans-serif;color:#2f4b7c;background:#fff;border-bottom:1px solid #e6e2d8;text-decoration:none">← 메인으로</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="team">JUBILATE · 유빌라떼 남성중창단</div>
+    <h1 id="songTitle">험한 십자가 능력있네</h1>
+    <div class="src" id="songSrc"></div>
+    <div class="dday">
+      <span class="chip big" id="dday"></span>
+      <span class="chip" id="perfChip"></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="바로가기">
+  <div class="wrap">
+    <a href="#summary">한눈에</a>
+    <a href="#part">내 파트</a>
+    <a href="#refs">참고 연주</a>
+    <a href="#schedule">연습 일정</a>
+    <a href="#dress">복장</a>
+    <a href="#check">체크리스트</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="summary">
+    <h2><span class="n">1</span>한눈에 보기</h2>
+    <div class="facts">
+      <div class="fact"><b>특송</b><span id="fPerf"></span></div>
+      <div class="fact"><b>당일 집합</b><span id="fGather"></span></div>
+      <div class="fact wide"><b>곡</b><span id="fSong"></span></div>
+      <div class="fact wide"><b>복장</b><span id="fDress"></span></div>
+    </div>
+    <div id="rangeBox"></div>
+    <div id="scoreBox"></div>
+  </section>
+
+  <section id="part">
+    <h2><span class="n">2</span>내 파트 연습</h2>
+    <div class="card" id="choirBox" style="margin-bottom:12px"></div>
+    <div class="parts" role="group" aria-label="파트 선택">
+      <button class="pbtn" data-p="S" aria-pressed="false">S<small>소프라노</small></button>
+      <button class="pbtn" data-p="A" aria-pressed="false">A<small>알토</small></button>
+      <button class="pbtn" data-p="T" aria-pressed="false">T<small>테너</small></button>
+      <button class="pbtn" data-p="B" aria-pressed="false">B<small>베이스</small></button>
+    </div>
+    <div class="card">
+      <div class="who" id="partWho"></div>
+      <div id="partNotice"></div>
+      <div id="partVideo"></div>
+      <div id="partLinks"></div>
+    </div>
+    <p class="small muted" style="margin:8px 2px 0">선택한 파트는 이 기기에 기억됩니다.</p>
+  </section>
+
+  <section id="refs">
+    <h2><span class="n">3</span>다른 찬양대 참고 연주</h2>
+    <div id="refList"></div>
+    <a class="btn" id="refMore" target="_blank" rel="noopener">유튜브에서 다른 연주 더 찾기 ↗</a>
+  </section>
+
+  <section id="schedule">
+    <h2><span class="n">4</span>연습 일정</h2>
+    <div class="card" id="scheduleBox"></div>
+  </section>
+
+  <section id="dress">
+    <h2><span class="n">5</span>복장</h2>
+    <div class="card">
+      <div class="fact" style="border:0;padding:0"><b>이번 특송</b><span id="dressNow"></span></div>
+      <h3 class="sub">지난 특송 복장 (참고)</h3>
+      <ul class="hist" id="dressHist"></ul>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2><span class="n">6</span>지난 특송에서 배운 것</h2>
+    <div class="card">
+      <ul class="check">
+        <li><div><b>클라이맥스에서 빨라지지 않기</b><span>2024년 6월 「한 사람」 때 후반부가 빨라져 반주와 어긋났습니다. 마지막까지 템포 유지.</span></div></li>
+        <li><div><b>반원으로 서서 서로 보기</b><span>일렬로 서면 눈 맞추기가 어렵습니다. 리허설 때 자리 먼저 잡기.</span></div></li>
+        <li><div><b>반주 소리 확인</b><span>리허설 때 모니터에서 반주가 잘 들리는지 방송팀과 확인.</span></div></li>
+        <li><div><b>가사는 고백처럼</b><span>“음과 소리”를 넘어 가사가 전달되도록 — 지휘자님 당부.</span></div></li>
+        <li><div><b>못 오는 날은 파트 영상으로 보충</b><span>‘내 파트’ 영상으로 개인 연습 후 다음 연습에 합류.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>유빌라떼 남성중창단 · 호산나찬양대<br>연습용 안내 페이지</footer>
+</main>
+
+<div class="bottombar">
+  <div class="wrap">
+    <a href="#part" class="primary">내 파트 연습</a>
+    <a href="#schedule">연습 일정</a>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   수정은 여기서 — 아래 값만 바꾸면 페이지가 바뀝니다.
+   비워 두려면 null 또는 [] 로 두세요. (→ "미정" 표시)
+   ===================================================== */
+const CONFIG = {
+  // 음역 안내 (없으면 null)
+  range: "소프라노 최고음이 2옥타브 솔까지 올라갑니다. 부담되면 해당 부분의 음을 수정해서(낮춰서) 불러도 됩니다. 수정한 음은 연습 때 함께 맞춥니다.",
+
+  song: {
+    title: "험한 십자가 능력있네",
+    source: "중앙성가 43집 6번 · Mary McDonald 편곡"
+  },
+
+  performance: { date: "2026-11-22", label: "11/22(주일) 1·2부" },
+
+  gather: "8:30 예정(미정)",     // 확정되면 예: "8:30 비전홀"
+
+  // 악보 링크 (노션 등). 비워 두면 버튼이 안 보입니다.
+  score: { url: "", label: "악보 보기 (노션 · 초대된 멤버만)" },
+
+  // 이번 특송 복장. 정해지면 문장으로 입력. 예: "노타이 정장 · 흰 셔츠 · 구두"
+  dress: null,
+
+  dressHistory: [
+    { date: "2026.4.12", song: "베드로의 기도", text: "노타이 정장 · 흰 셔츠(없으면 블루) · 구두 · 흰 양말 ✕" },
+    { date: "2025.6.29", text: "밝은 톤 면바지(베이지·아이보리·브라운) · 단색 카라티 · 구두" },
+    { date: "2025.1.12", song: "내 평생에 가는 길", text: "콤비 스타일 정장 · 흰 셔츠" }
+  ],
+
+  // 연습 일정. 확정되면 아래 형식으로 한 줄씩 추가 (날짜는 YYYY-MM-DD)
+  // { date:"2026-11-08", time:"10:20", what:"1차 연습", where:"다목적실" },
+  schedule: [],
+
+  // 4부 합창 기준 영상 (유튜브 영상 ID)
+  choir: null,
+
+  // 파트: yt = 유튜브 영상 ID
+  parts: {
+    S: { name:"소프라노", members:["이승봉","김태오"], tbd:[], yt:null,
+         notice:"최고음 2옥타브 솔. 부담되면 음을 수정해서(낮춰서) 불러도 됩니다.",
+         links:[ {label:"중앙아트 공식 파트연습실 (소프라노 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
+                 {label:"유튜브에서 소프라노 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 소프라노")} ] },
+    A: { name:"알토", members:["정진우","조준기"], tbd:[], yt:null,
+         links:[ {label:"중앙아트 공식 파트연습실 (알토 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
+                 {label:"유튜브에서 알토 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 알토")} ] },
+    T: { name:"테너", members:["원장희"], tbd:[], yt:null,
+         links:[ {label:"중앙아트 공식 파트연습실 (테너 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
+                 {label:"유튜브에서 테너 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 테너")} ] },
+    B: { name:"베이스", members:["박종필","이재형"], tbd:[], yt:null,
+         links:[ {label:"중앙아트 공식 파트연습실 (베이스 선택)", url:"https://m.joongangart.kr/joongang43/06/pop1.html", primary:true},
+                 {label:"유튜브에서 베이스 파트 찾기", url:"https://www.youtube.com/results?search_query="+encodeURIComponent("중앙성가 43집 험한 십자가 능력 있네 베이스")} ] }
+  },
+
+  // 참고 연주 (유튜브). 늘리려면 { yt:"영상ID", title:"...", note:"..." } 를 추가
+  refs: [
+    { yt:"Z31d-YPzOoo", title:"중앙아트 공식 · 험한 십자가 능력 있네 (4부 합창)" }
+  ],
+  refSearch: "중앙성가 43집 험한 십자가 능력 있네 찬양대"
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+// 사이트 주소가 있는 환경(GitHub Pages 등)에서만 페이지 안에서 재생
+const CAN_EMBED = /^https?:$/.test(location.protocol) && location.origin && location.origin!=="null";
+const TBD = '<span class="tbd-text">미정</span>';
+
+function ytBlock(id, title){
+  return `<div class="video" data-yt="${esc(id)}" data-title="${esc(title)}"></div>
+    <div class="vtitle">${esc(title)}</div>
+    <a class="btn" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">페이지에서 재생이 안 되면 → 유튜브에서 열기 ↗</a>`;
+}
+function mountVideos(root){
+  root.querySelectorAll(".video[data-yt]").forEach(el=>{
+    if(el.dataset.ready) return; el.dataset.ready="1";
+    const id=el.dataset.yt, t=el.dataset.title||"영상";
+    el.innerHTML=`<img loading="lazy" alt="" onerror="this.style.visibility='hidden'" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><div class="play"><i></i></div>`;
+    el.setAttribute("role","button"); el.setAttribute("aria-label", t+" 재생"); el.tabIndex=0;
+    const play=()=>{
+      if(!CAN_EMBED){ window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener"); return; }
+      el.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(t)}"></iframe>`;
+    };
+    el.addEventListener("click",play,{once:CAN_EMBED});
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();play();} });
+  });
+}
+
+function showPart(p){
+  const d=CONFIG.parts[p];
+  document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.p===p?"true":"false"));
+  $("partWho").innerHTML = d.members.map(m=>`<span>${esc(m)}</span>`).join("") +
+                           d.tbd.map(m=>`<span class="tbd">${esc(m)}</span>`).join("");
+  $("partNotice").innerHTML = d.notice ? `<div class="warn"><b>⚠️ 음역 안내</b>${esc(d.notice)}</div>` : "";
+  $("partLinks").innerHTML = (d.links||[]).map(l=>`<a class="btn${l.primary?" primary":""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+  const v=$("partVideo");
+  if(d.yt){ v.innerHTML = ytBlock(d.yt, d.ytTitle||d.name); mountVideos(v); }
+  else v.innerHTML = (d.links&&d.links.length) ? "" : `<div class="pending">유튜브 파트 영상 없음</div>`;
+  try{ localStorage.setItem("jubilate-part", p); }catch(e){}
+}
+
+function todayKST(){ return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10); }
+function daysBetween(a,b){ return Math.round((Date.parse(b)-Date.parse(a))/86400000); }
+const WD="일월화수목금토";
+function fmtDate(s){ const d=new Date(s+"T00:00:00Z"); return `${d.getUTCMonth()+1}/${d.getUTCDate()} (${WD[d.getUTCDay()]})`; }
+
+function render(){
+  const c=CONFIG, t=todayKST();
+  $("rangeBox").innerHTML = c.range ? `<div class="warn" style="margin-top:10px"><b>⚠️ 음역 안내</b>${esc(c.range)}</div>` : "";
+  $("songTitle").textContent=c.song.title;
+  $("songSrc").textContent=c.song.source;
+  $("perfChip").textContent=c.performance.label;
+  const n=daysBetween(t,c.performance.date);
+  $("dday").textContent = n>0?`D-${n}`: n===0?"D-DAY 🙏":"특송 완료 · 수고하셨습니다";
+  $("fPerf").textContent=c.performance.label;
+  $("fGather").innerHTML = c.gather?esc(c.gather):TBD;
+  $("fSong").textContent=`${c.song.title} — ${c.song.source}`;
+  $("fDress").innerHTML = c.dress?esc(c.dress):`${TBD} <a href="#dress" class="small">지난 복장 보기</a>`;
+
+  if(c.score && c.score.url){
+    $("scoreBox").innerHTML=`<a class="btn primary" href="${esc(c.score.url)}" target="_blank" rel="noopener">${esc(c.score.label)} ↗</a>`;
+  }
+
+  // 4부 합창 기준 영상
+  if(c.choir && c.choir.yt){ $("choirBox").innerHTML=ytBlock(c.choir.yt,c.choir.title); mountVideos($("choirBox")); }
+  else $("choirBox").remove();
+
+  // 참고 연주
+  $("refList").innerHTML = !c.refs.length
+    ? `<div class="card"><div class="pending">참고 연주 준비 중 — 좋은 연주를 찾으면 추가됩니다</div></div>`
+    : c.refs.map(r=>`<div class="card">${ytBlock(r.yt,r.title)}
+    ${r.note?`<div class="small muted" style="margin-top:6px">${esc(r.note)}</div>`:""}</div>`).join("");
+  mountVideos($("refList"));
+  $("refMore").href="https://www.youtube.com/results?search_query="+encodeURIComponent(c.refSearch);
+
+  // 일정
+  const sb=$("scheduleBox");
+  if(!c.schedule.length){
+    sb.innerHTML=`<div class="pending">연습 일정 미정 — 확정되면 업데이트됩니다</div>`;
+  }else{
+    const items=[...c.schedule].sort((x,y)=>x.date.localeCompare(y.date));
+    let nextSet=false;
+    sb.innerHTML=`<ol class="tl">`+items.map(s=>{
+      let cls=""; if(s.date<t) cls="past"; else if(!nextSet){cls="next"; nextSet=true;}
+      return `<li class="${cls}"><span class="dot"></span>
+        <div class="date">${fmtDate(s.date)} ${esc(s.time||"")}<em>다음</em></div>
+        <div class="what">${esc(s.what||"")}</div>
+        ${s.where?`<div class="where">${esc(s.where)}</div>`:""}</li>`;
+    }).join("")+`</ol>`;
+  }
+
+  // 복장
+  $("dressNow").innerHTML = c.dress?esc(c.dress):TBD;
+  $("dressHist").innerHTML = c.dressHistory.map(h=>`<li><b>${esc(h.date)}${h.song?" · "+esc(h.song):""}</b>${esc(h.text)}</li>`).join("");
+}
+
+render();
+document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",()=>showPart(b.dataset.p)));
+let saved=null; try{ saved=localStorage.getItem("jubilate-part"); }catch(e){}
+showPart(CONFIG.parts[saved]?saved:"S");
+</script>
+</body>
+</html>
